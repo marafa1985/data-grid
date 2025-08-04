@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import DataGrid from "@/components/data-grid"
-import { Badge } from "@/components/ui/badge"
+import DataGrid from "@/components/data-grid-new";
+import { Badge } from "@/components/ui/badge";
 
 // Sample employee data
 const employeeData = [
@@ -115,7 +115,7 @@ const employeeData = [
     status: "Active",
     rating: 4.9,
   },
-]
+];
 
 // Column configuration with custom renderers
 const employeeColumns = [
@@ -147,7 +147,14 @@ const employeeColumns = [
     type: "text" as const,
     filterable: true,
     filterType: "multiSelect" as const,
-    filterOptions: ["Engineering", "Marketing", "Sales", "HR", "Design", "Finance"],
+    filterOptions: [
+      "Engineering",
+      "Marketing",
+      "Sales",
+      "HR",
+      "Design",
+      "Finance",
+    ],
     width: 120,
   },
   {
@@ -184,7 +191,15 @@ const employeeColumns = [
     filterOptions: ["Active", "Inactive", "On Leave"],
     width: 100,
     render: (row: any) => (
-      <Badge variant={row.status === "Active" ? "default" : row.status === "On Leave" ? "secondary" : "destructive"}>
+      <Badge
+        variant={
+          row.status === "Active"
+            ? "default"
+            : row.status === "On Leave"
+            ? "secondary"
+            : "destructive"
+        }
+      >
         {row.status}
       </Badge>
     ),
@@ -202,7 +217,11 @@ const employeeColumns = [
           {[1, 2, 3, 4, 5].map((star) => (
             <span
               key={star}
-              className={`text-sm ${star <= Math.floor(row.rating) ? "text-yellow-500" : "text-gray-300"}`}
+              className={`text-sm ${
+                star <= Math.floor(row.rating)
+                  ? "text-yellow-500"
+                  : "text-gray-300"
+              }`}
             >
               ★
             </span>
@@ -211,19 +230,20 @@ const employeeColumns = [
       </div>
     ),
   },
-]
+];
 
 export default function BasicExample() {
   const handleColumnOrderChange = (newOrder: string[]) => {
-    console.log("Column order changed:", newOrder)
-  }
+    console.log("Column order changed:", newOrder);
+  };
 
   return (
     <div className="space-y-4">
       <div>
         <h2 className="text-2xl font-bold mb-2">Employee Directory</h2>
         <p className="text-muted-foreground">
-          A comprehensive example showcasing all major data grid features with employee data.
+          A comprehensive example showcasing all major data grid features with
+          employee data.
         </p>
       </div>
 
@@ -243,9 +263,13 @@ export default function BasicExample() {
         <h3 className="font-semibold">Features demonstrated:</h3>
         <ul className="list-disc list-inside space-y-1">
           <li>All column types (text, number, currency, date)</li>
-          <li>All filter types (text, multi-select, number range, date range)</li>
+          <li>
+            All filter types (text, multi-select, number range, date range)
+          </li>
           <li>Custom renderers for status badges and star ratings</li>
-          <li>Drag-and-drop grouping (try dragging Department to group panel)</li>
+          <li>
+            Drag-and-drop grouping (try dragging Department to group panel)
+          </li>
           <li>Column management (visibility, pinning, resizing, reordering)</li>
           <li>Export functionality with multiple format options</li>
           <li>Keyboard shortcuts (press ? for help)</li>
@@ -262,5 +286,5 @@ export default function BasicExample() {
         </ul>
       </div>
     </div>
-  )
+  );
 }

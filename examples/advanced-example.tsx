@@ -1,9 +1,9 @@
-"use client"
+"use client";
 
-import DataGrid from "@/components/data-grid"
-import { Badge } from "@/components/ui/badge"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { TrendingUp, TrendingDown, Minus } from "lucide-react"
+import DataGrid from "@/components/data-grid-new";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 
 // Advanced sales performance data
 const salesData = [
@@ -127,7 +127,7 @@ const salesData = [
     lastActivity: "2024-01-13",
     status: "On Track",
   },
-]
+];
 
 // Advanced column configuration with grouped headers
 const salesColumns = [
@@ -145,7 +145,10 @@ const salesColumns = [
         render: (row: any) => (
           <div className="flex items-center gap-3">
             <Avatar className="h-8 w-8">
-              <AvatarImage src={row.avatar || "/placeholder.svg"} alt={row.name} />
+              <AvatarImage
+                src={row.avatar || "/placeholder.svg"}
+                alt={row.name}
+              />
               <AvatarFallback>
                 {row.name
                   .split(" ")
@@ -163,7 +166,12 @@ const salesColumns = [
         type: "text" as const,
         filterable: true,
         filterType: "multiSelect" as const,
-        filterOptions: ["North America", "Europe", "Asia Pacific", "South America"],
+        filterOptions: [
+          "North America",
+          "Europe",
+          "Asia Pacific",
+          "South America",
+        ],
         width: 120,
       },
       {
@@ -197,26 +205,41 @@ const salesColumns = [
         filterType: "numberRange" as const,
         width: 120,
         render: (row: any) => {
-          const percentage = (row.achieved / row.currentQuota) * 100
-          const isExceeding = percentage >= 100
+          const percentage = (row.achieved / row.currentQuota) * 100;
+          const isExceeding = percentage >= 100;
           return (
             <div className="space-y-1">
               <div className="font-medium">
-                {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(row.achieved)}
+                {new Intl.NumberFormat("en-US", {
+                  style: "currency",
+                  currency: "USD",
+                }).format(row.achieved)}
               </div>
               <div className="w-full bg-gray-200 rounded-full h-2">
                 <div
-                  className={`h-2 rounded-full ${isExceeding ? "bg-green-500" : percentage >= 80 ? "bg-yellow-500" : "bg-red-500"}`}
+                  className={`h-2 rounded-full ${
+                    isExceeding
+                      ? "bg-green-500"
+                      : percentage >= 80
+                      ? "bg-yellow-500"
+                      : "bg-red-500"
+                  }`}
                   style={{ width: `${Math.min(percentage, 100)}%` }}
                 />
               </div>
               <div
-                className={`text-xs ${isExceeding ? "text-green-600" : percentage >= 80 ? "text-yellow-600" : "text-red-600"}`}
+                className={`text-xs ${
+                  isExceeding
+                    ? "text-green-600"
+                    : percentage >= 80
+                    ? "text-yellow-600"
+                    : "text-red-600"
+                }`}
               >
                 {percentage.toFixed(1)}%
               </div>
             </div>
-          )
+          );
         },
       },
       {
@@ -225,9 +248,9 @@ const salesColumns = [
         type: "text" as const,
         width: 80,
         render: (row: any) => {
-          const trend = row.achieved - row.lastQuarter
-          const isUp = trend > 0
-          const isFlat = Math.abs(trend) < 1000
+          const trend = row.achieved - row.lastQuarter;
+          const isUp = trend > 0;
+          const isFlat = Math.abs(trend) < 1000;
 
           return (
             <div className="flex items-center justify-center">
@@ -239,7 +262,7 @@ const salesColumns = [
                 <TrendingDown className="h-4 w-4 text-red-500" />
               )}
             </div>
-          )
+          );
         },
       },
     ],
@@ -271,18 +294,26 @@ const salesColumns = [
         sortable: true,
         width: 100,
         render: (row: any) => {
-          const percentage = row.winRate * 100
+          const percentage = row.winRate * 100;
           return (
             <div className="flex items-center gap-2">
               <div className="w-12 bg-gray-200 rounded-full h-2">
                 <div
-                  className={`h-2 rounded-full ${percentage >= 70 ? "bg-green-500" : percentage >= 60 ? "bg-yellow-500" : "bg-red-500"}`}
+                  className={`h-2 rounded-full ${
+                    percentage >= 70
+                      ? "bg-green-500"
+                      : percentage >= 60
+                      ? "bg-yellow-500"
+                      : "bg-red-500"
+                  }`}
                   style={{ width: `${percentage}%` }}
                 />
               </div>
-              <span className="text-sm font-medium">{percentage.toFixed(0)}%</span>
+              <span className="text-sm font-medium">
+                {percentage.toFixed(0)}%
+              </span>
             </div>
-          )
+          );
         },
       },
       {
@@ -295,7 +326,13 @@ const salesColumns = [
         width: 100,
         render: (row: any) => (
           <Badge
-            variant={row.status === "Exceeding" ? "default" : row.status === "On Track" ? "secondary" : "destructive"}
+            variant={
+              row.status === "Exceeding"
+                ? "default"
+                : row.status === "On Track"
+                ? "secondary"
+                : "destructive"
+            }
           >
             {row.status}
           </Badge>
@@ -312,19 +349,20 @@ const salesColumns = [
       },
     ],
   },
-]
+];
 
 export default function AdvancedExample() {
   const handleColumnOrderChange = (newOrder: string[]) => {
-    console.log("Column order changed:", newOrder)
-  }
+    console.log("Column order changed:", newOrder);
+  };
 
   return (
     <div className="space-y-4">
       <div>
         <h2 className="text-2xl font-bold mb-2">Sales Performance Dashboard</h2>
         <p className="text-muted-foreground">
-          An advanced example with grouped headers, custom renderers, and complex data visualization.
+          An advanced example with grouped headers, custom renderers, and
+          complex data visualization.
         </p>
       </div>
 
@@ -344,7 +382,9 @@ export default function AdvancedExample() {
         <h3 className="font-semibold">Advanced features demonstrated:</h3>
         <ul className="list-disc list-inside space-y-1">
           <li>Grouped column headers for logical organization</li>
-          <li>Complex custom renderers with progress bars and trend indicators</li>
+          <li>
+            Complex custom renderers with progress bars and trend indicators
+          </li>
           <li>Avatar components with fallback initials</li>
           <li>Status badges with conditional styling</li>
           <li>Performance metrics with visual indicators</li>
@@ -358,7 +398,8 @@ export default function AdvancedExample() {
             <strong>Name column:</strong> Avatar with profile image and name
           </li>
           <li>
-            <strong>Achieved column:</strong> Progress bar showing quota completion
+            <strong>Achieved column:</strong> Progress bar showing quota
+            completion
           </li>
           <li>
             <strong>Trend column:</strong> Icons showing performance direction
@@ -372,5 +413,5 @@ export default function AdvancedExample() {
         </ul>
       </div>
     </div>
-  )
+  );
 }

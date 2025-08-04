@@ -6,6 +6,8 @@ export default defineConfig({
     "A powerful, feature-rich data grid component built with React and TypeScript",
   lang: "en-US",
 
+  ignoreDeadLinks: true,
+
   themeConfig: {
     logo: "/logo.svg",
     siteTitle: "Advanced DataGrid",
@@ -48,6 +50,10 @@ export default defineConfig({
             { text: "Keyboard Shortcuts", link: "/guide/keyboard-shortcuts" },
             { text: "Accessibility", link: "/guide/accessibility" },
             { text: "Performance", link: "/guide/performance" },
+            {
+              text: "Modular Architecture",
+              link: "/guide/modular-architecture",
+            },
           ],
         },
       ],

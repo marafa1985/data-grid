@@ -3,6 +3,7 @@
 # dependencies
 /node_modules
 
+
 # next.js
 /.next/
 /out/
@@ -25,3 +26,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+# vitepress
+/docs/node_modules
+docs/.vitepress/cache
+docs/.vitepress/dist
+docs/changelog.md

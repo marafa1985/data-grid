@@ -1,45 +1,49 @@
-"use client"
+"use client";
 
-import type React from "react"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { ChevronsUpDown, Filter } from "lucide-react"
-import { DragIndicator } from "@/components/atoms/drag-indicator"
-import { IconButton } from "@/components/atoms/icon-button"
+import type React from "react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ChevronsUpDown, Filter } from "lucide-react";
+import { DragIndicator } from "@/components/atoms/drag-indicator";
+import { IconButton } from "@/components/atoms/icon-button";
 
 interface Column {
-  key: string
-  title: string
-  sortable?: boolean
-  filterable?: boolean
-  width?: number
-  type?: "text" | "number" | "date" | "currency"
+  key: string;
+  title: string;
+  sortable?: boolean;
+  filterable?: boolean;
+  width?: number;
+  type?: "text" | "number" | "date" | "currency";
 }
 
 interface ColumnHeaderCellProps {
-  column: Column
-  colSpan?: number
-  rowSpan?: number
-  isPinned?: "left" | "right" | false
-  isLastLeftPinned?: boolean
-  isFirstRightPinned?: boolean
-  isDragging?: boolean
-  isDragOver?: boolean
-  dragOverPosition?: "left" | "right" | null
-  canDrag?: boolean
-  canDrop?: boolean
-  columnWidth?: number
-  leftOffset?: number
-  rightOffset?: number
-  allowColumnResize?: boolean
-  hasActiveFilter?: boolean
-  onSort?: (key: string) => void
-  onDragStart?: (e: React.DragEvent, columnKey: string) => void
-  onDragOver?: (e: React.DragEvent, columnKey: string) => void
-  onDragLeave?: (e: React.DragEvent) => void
-  onDrop?: (e: React.DragEvent, columnKey: string) => void
-  onDragEnd?: () => void
-  onMouseDown?: (e: React.MouseEvent, columnKey: string) => void
-  renderFilter?: () => React.ReactNode
+  column: Column;
+  colSpan?: number;
+  rowSpan?: number;
+  isPinned?: "left" | "right" | false;
+  isLastLeftPinned?: boolean;
+  isFirstRightPinned?: boolean;
+  isDragging?: boolean;
+  isDragOver?: boolean;
+  dragOverPosition?: "left" | "right" | null;
+  canDrag?: boolean;
+  canDrop?: boolean;
+  columnWidth?: number;
+  leftOffset?: number;
+  rightOffset?: number;
+  allowColumnResize?: boolean;
+  hasActiveFilter?: boolean;
+  onSort?: (key: string) => void;
+  onDragStart?: (e: React.DragEvent, columnKey: string) => void;
+  onDragOver?: (e: React.DragEvent, columnKey: string) => void;
+  onDragLeave?: (e: React.DragEvent) => void;
+  onDrop?: (e: React.DragEvent, columnKey: string) => void;
+  onDragEnd?: () => void;
+  onMouseDown?: (e: React.MouseEvent, columnKey: string) => void;
+  renderFilter?: () => React.ReactNode;
 }
 
 export function ColumnHeaderCell({
@@ -82,9 +86,16 @@ export function ColumnHeaderCell({
         ${isPinned ? "sticky z-20" : ""}
         ${isLastLeftPinned ? "border-r-2 border-r-primary" : ""}
         ${isFirstRightPinned ? "border-l-2 border-l-primary" : ""}
-        ${isDragging ? "opacity-50 scale-95" : ""}
-        ${isDragOver && dragOverPosition === "left" ? "border-l-4 border-l-blue-500" : ""}
-        ${isDragOver && dragOverPosition === "right" ? "border-r-4 border-r-blue-500" : ""}
+        ${
+          isDragOver && dragOverPosition === "left"
+            ? "border-l-4 border-l-blue-500"
+            : ""
+        }
+        ${
+          isDragOver && dragOverPosition === "right"
+            ? "border-r-4 border-r-blue-500"
+            : ""
+        }
         ${canDrag ? "cursor-move" : ""}
         ${canDrop ? "bg-blue-50 dark:bg-blue-950/20" : ""}`}
       style={{
@@ -111,7 +122,13 @@ export function ColumnHeaderCell({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <IconButton
-                icon={<Filter className={`h-4 w-4 ${hasActiveFilter ? "text-primary" : ""}`} />}
+                icon={
+                  <Filter
+                    className={`h-4 w-4 ${
+                      hasActiveFilter ? "text-primary" : ""
+                    }`}
+                  />
+                }
                 aria-label={`Filter ${column.title}`}
               />
             </DropdownMenuTrigger>
@@ -129,8 +146,14 @@ export function ColumnHeaderCell({
       )}
 
       {/* Drop indicators */}
-      <DragIndicator position="left" visible={isDragOver && dragOverPosition === "left"} />
-      <DragIndicator position="right" visible={isDragOver && dragOverPosition === "right"} />
+      <DragIndicator
+        position="left"
+        visible={isDragOver && dragOverPosition === "left"}
+      />
+      <DragIndicator
+        position="right"
+        visible={isDragOver && dragOverPosition === "right"}
+      />
     </th>
-  )
+  );
 }

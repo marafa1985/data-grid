@@ -1,173 +1,177 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { FilterSummaryPanel } from "@/components/filter-summary-panel"
-import { GroupingPanel } from "@/components/grouping-panel"
-import { DataTableToolbar } from "@/components/organisms/data-table-toolbar"
-import { DataTableHeader } from "@/components/organisms/data-table-header"
-import { DataTableBody } from "@/components/organisms/data-table-body"
-import { PaginationControls } from "@/components/molecules/pagination-controls"
-import { ColumnVisibilityPanel } from "@/components/column-visibility-panel"
-import { FilterPresets } from "@/components/filter-presets"
-import { GroupAggregations } from "@/components/group-aggregations"
-import { GroupTemplates } from "@/components/group-templates"
-import { GroupFiltering } from "@/components/group-filtering"
-import { GroupSorting } from "@/components/group-sorting"
-import { ExportOptions } from "@/components/export-options"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { FilterSummaryPanel } from "@/components/filter-summary-panel";
+import { GroupingPanel } from "@/components/organisms/GroupingPanel/GroupingPanel";
+import { DataTableToolbar } from "@/components/organisms/data-table-toolbar";
+import { DataTableHeader } from "@/components/organisms/data-table-header";
+import { DataTableBody } from "@/components/organisms/data-table-body";
+import { PaginationControls } from "@/components/molecules/pagination-controls";
+import { ColumnVisibilityPanel } from "@/components/column-visibility-panel";
+import { FilterPresets } from "@/components/filter-presets";
+import { GroupAggregations } from "@/components/group-aggregations";
+import { GroupTemplates } from "@/components/group-templates";
+import { GroupFiltering } from "@/components/group-filtering";
+import { GroupSorting } from "@/components/group-sorting";
+import { ExportOptions } from "@/components/export-options";
 
 interface Column {
-  key: string
-  title: string
-  sortable?: boolean
-  filterable?: boolean
-  width?: number
-  type?: "text" | "number" | "date" | "currency"
-  columns?: Column[]
-  render?: (row: any) => React.ReactNode
+  key: string;
+  title: string;
+  sortable?: boolean;
+  filterable?: boolean;
+  width?: number;
+  type?: "text" | "number" | "date" | "currency";
+  columns?: Column[];
+  render?: (row: any) => React.ReactNode;
 }
 
 interface HeaderRow {
-  cell: Column
-  colSpan: number
-  rowSpan: number
+  cell: Column;
+  colSpan: number;
+  rowSpan: number;
 }
 
 interface GroupedDataItem {
-  type: "group" | "item"
-  level: number
-  groupKey?: string
-  groupValue?: string
-  itemCount?: number
-  isExpanded?: boolean
-  summaryData?: any
-  data?: any
-  groupPath?: string[]
+  type: "group" | "item";
+  level: number;
+  groupKey?: string;
+  groupValue?: string;
+  itemCount?: number;
+  isExpanded?: boolean;
+  summaryData?: any;
+  data?: any;
+  groupPath?: string[];
 }
 
 interface DataGridLayoutProps {
   // Filter Summary Panel Props
-  filters: Record<string, any>
-  columns: Column[]
-  onClearFilter: (key: string) => void
-  onClearAllFilters: () => void
-  onExportFilters: () => void
-  onImportFilters: () => void
-  onUndo: () => void
-  onRedo: () => void
-  canUndo: boolean
-  canRedo: boolean
-  filterOperator: "AND" | "OR"
-  onFilterOperatorChange: (operator: "AND" | "OR") => void
+  filters: Record<string, any>;
+  columns: Column[];
+  onClearFilter: (key: string) => void;
+  onClearAllFilters: () => void;
+  onExportFilters: () => void;
+  onImportFilters: () => void;
+  onUndo: () => void;
+  onRedo: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
+  filterOperator: "AND" | "OR";
+  onFilterOperatorChange: (operator: "AND" | "OR") => void;
 
   // Grouping Panel Props
-  allowGrouping: boolean
-  groupConfigs: any[]
-  onGroupConfigsChange: (configs: any[]) => void
-  onGroupPanelDragOver: (e: React.DragEvent) => void
-  onGroupPanelDrop: (e: React.DragEvent) => void
-  onGroupPanelDragLeave: (e: React.DragEvent) => void
-  isDragOverGroupPanel: boolean
+  allowGrouping: boolean;
+  groupConfigs: any[];
+  onGroupConfigsChange: (configs: any[]) => void;
+  onGroupPanelDragOver: (e: React.DragEvent) => void;
+  onGroupPanelDrop: (e: React.DragEvent) => void;
+  onGroupPanelDragLeave: (e: React.DragEvent) => void;
+  isDragOverGroupPanel: boolean;
 
   // Toolbar Props
-  globalFilter: string
-  onGlobalFilterChange: (value: string) => void
-  pageSize: number
-  onPageSizeChange: (value: number) => void
-  selectedRowsCount: number
-  allowExport: boolean
-  showAllRows: boolean
-  showAllGroups: boolean
-  showAllColumns: boolean
-  showAllFilters: boolean
-  compactMode: boolean
-  showRowNumbers: boolean
-  showSummaryRow: boolean
-  onToggleAllRows: () => void
-  onToggleAllGroups: () => void
-  onToggleAllColumns: () => void
-  onToggleAllFilters: () => void
-  onToggleCompactMode: () => void
-  onToggleRowNumbers: () => void
-  onToggleSummaryRow: () => void
-  onShowColumnPanel: () => void
-  onShowFilterPanel: () => void
-  onExport: () => void
+  globalFilter: string;
+  onGlobalFilterChange: (value: string) => void;
+  pageSize: number;
+  onPageSizeChange: (value: number) => void;
+  selectedRowsCount: number;
+  allowExport: boolean;
+  showAllRows: boolean;
+  showAllGroups: boolean;
+  showAllColumns: boolean;
+  showAllFilters: boolean;
+  compactMode: boolean;
+  showRowNumbers: boolean;
+  showSummaryRow: boolean;
+  onToggleAllRows: () => void;
+  onToggleAllGroups: () => void;
+  onToggleAllColumns: () => void;
+  onToggleAllFilters: () => void;
+  onToggleCompactMode: () => void;
+  onToggleRowNumbers: () => void;
+  onToggleSummaryRow: () => void;
+  onShowColumnPanel: () => void;
+  onShowFilterPanel: () => void;
+  onExport: () => void;
 
   // Table Props
-  tableRef: React.RefObject<HTMLDivElement>
-  headerRows: HeaderRow[][]
-  allowSelection: boolean
-  filteredDataLength: number
-  hiddenColumns: Set<string>
-  pinnedColumns: Record<string, "left" | "right">
-  draggedColumn: string | null
-  dragOverColumn: string | null
-  dragOverPosition: "left" | "right" | null
-  allowColumnReorder: boolean
-  allowColumnResize: boolean
-  columnWidths: Record<string, number>
-  leftOffsets: Record<string, number>
-  rightOffsets: Record<string, number>
-  pinnedLeftColumns: Column[]
-  pinnedRightColumns: Column[]
-  selectedRows: Set<number>
-  paginatedData: any[] | GroupedDataItem[]
-  orderedVisibleColumns: Column[]
-  currentPage: number
-  totalPages: number
-  filteredData: any[]
-  summaryData: any
+  tableRef: React.RefObject<HTMLDivElement>;
+  headerRows: HeaderRow[][];
+  allowSelection: boolean;
+  filteredDataLength: number;
+  hiddenColumns: Set<string>;
+  pinnedColumns: Record<string, "left" | "right">;
+  draggedColumn: string | null;
+  dragOverColumn: string | null;
+  dragOverPosition: "left" | "right" | null;
+  allowColumnReorder: boolean;
+  allowColumnResize: boolean;
+  columnWidths: Record<string, number>;
+  leftOffsets: Record<string, number>;
+  rightOffsets: Record<string, number>;
+  pinnedLeftColumns: Column[];
+  pinnedRightColumns: Column[];
+  selectedRows: Set<number>;
+  paginatedData: any[] | GroupedDataItem[];
+  orderedVisibleColumns: Column[];
+  currentPage: number;
+  totalPages: number;
+  filteredData: any[];
+  summaryData: any;
 
   // Event Handlers
-  onSelectAll: () => void
-  onSort: (key: string) => void
-  onColumnDragStart: (e: React.DragEvent, columnKey: string) => void
-  onColumnDragOver: (e: React.DragEvent, columnKey: string) => void
-  onColumnDragLeave: (e: React.DragEvent) => void
-  onColumnDrop: (e: React.DragEvent, columnKey: string) => void
-  onColumnDragEnd: () => void
-  onMouseDown: (e: React.MouseEvent, columnKey: string) => void
-  onFilterChange: (columnKey: string, value: any) => void
-  onRowSelect: (id: number) => void
-  onToggleGroupExpansion: (groupPath: string) => void
-  onPageChange: (page: number) => void
+  onSelectAll: () => void;
+  onSort: (key: string) => void;
+  onColumnDragStart: (e: React.DragEvent, columnKey: string) => void;
+  onColumnDragOver: (e: React.DragEvent, columnKey: string) => void;
+  onColumnDragLeave: (e: React.DragEvent) => void;
+  onColumnDrop: (e: React.DragEvent, columnKey: string) => void;
+  onColumnDragEnd: () => void;
+  onMouseDown: (e: React.MouseEvent, columnKey: string) => void;
+  onFilterChange: (columnKey: string, value: any) => void;
+  onRowSelect: (id: number) => void;
+  onToggleGroupExpansion: (groupPath: string) => void;
+  onPageChange: (page: number) => void;
 
   // Utility Functions
-  renderFilter: (column: Column) => React.ReactNode
-  getFlatColumns: (columns: Column[]) => Column[]
-  formatCellValue: (value: any, type?: string) => any
-  renderGroupRow: (item: GroupedDataItem, index: number, columnSpan: number) => React.ReactNode
+  renderFilter: (column: Column) => React.ReactNode;
+  getFlatColumns: (columns: Column[]) => Column[];
+  formatCellValue: (value: any, type?: string) => any;
+  renderGroupRow: (
+    item: GroupedDataItem,
+    index: number,
+    columnSpan: number
+  ) => React.ReactNode;
 
   // Panel States
-  showFilterPanel: boolean
-  showColumnPanel: boolean
-  showExportDialog: boolean
-  onCloseExportDialog: () => void
+  showFilterPanel: boolean;
+  showColumnPanel: boolean;
+  showExportDialog: boolean;
+  onCloseExportDialog: () => void;
 
   // Advanced Panel Props
-  aggregationConfigs: any[]
-  onAggregationConfigsChange: (configs: any[]) => void
-  groupTemplates: any[]
-  activeTemplateId: string
-  onGroupTemplatesChange: (templates: any[]) => void
-  onActiveTemplateChange: (id: string) => void
-  groupFilters: any[]
-  onGroupFiltersChange: (filters: any[]) => void
-  availableGroups: any[]
-  groupSortConfigs: any[]
-  onGroupSortConfigsChange: (configs: any[]) => void
-  applyPreset: (preset: any) => void
-  onHiddenColumnsChange: (columns: Set<string>) => void
-  onPinnedColumnsChange: (columns: Record<string, "left" | "right">) => void
-  columnOrder: string[]
-  onColumnOrderChange: (order: string[]) => void
-  onDistributeWidths: () => void
-  onAutosizeColumns: () => void
+  aggregationConfigs: any[];
+  onAggregationConfigsChange: (configs: any[]) => void;
+  groupTemplates: any[];
+  activeTemplateId: string;
+  onGroupTemplatesChange: (templates: any[]) => void;
+  onActiveTemplateChange: (id: string) => void;
+  groupFilters: any[];
+  onGroupFiltersChange: (filters: any[]) => void;
+  availableGroups: any[];
+  groupSortConfigs: any[];
+  onGroupSortConfigsChange: (configs: any[]) => void;
+  applyPreset: (preset: any) => void;
+  onHiddenColumnsChange: (columns: Set<string>) => void;
+  onPinnedColumnsChange: (columns: Record<string, "left" | "right">) => void;
+  columnOrder: string[];
+  onColumnOrderChange: (order: string[]) => void;
+  onDistributeWidths: () => void;
+  onAutosizeColumns: () => void;
 
   // Export Props
-  data: any[]
+  data: any[];
 }
 
 export function DataGridLayout({
@@ -424,7 +428,10 @@ export function DataGridLayout({
       )}
 
       {/* Data Grid */}
-      <div className="border rounded-lg overflow-auto data-grid-container" ref={tableRef}>
+      <div
+        className="border rounded-lg overflow-auto data-grid-container"
+        ref={tableRef}
+      >
         <table className="w-full border-collapse">
           <DataTableHeader
             headerRows={headerRows}
@@ -512,5 +519,5 @@ export function DataGridLayout({
         </div>
       )}
     </div>
-  )
+  );
 }
